@@ -1,0 +1,30 @@
+import { Badge } from "../ui/Badge";
+import type { Vehicle } from "../../types/vehicle";
+
+interface VehicleTableRowProps {
+  vehicle: Vehicle;
+  onClick?: (vehicle: Vehicle) => void;
+}
+
+export function VehicleTableRow({ vehicle, onClick }: VehicleTableRowProps) {
+  return (
+    <tr className="cursor-pointer hover:bg-gray-50" onClick={() => onClick?.(vehicle)}>
+      <td className="whitespace-nowrap px-4 py-3 text-sm font-medium text-blue-600">
+        {vehicle.vehicleNumber}
+      </td>
+      <td className="whitespace-nowrap px-4 py-3 text-sm text-gray-700">{vehicle.driverName}</td>
+      <td className="whitespace-nowrap px-4 py-3">
+        <Badge status={vehicle.status}>{vehicle.status}</Badge>
+      </td>
+      <td className="whitespace-nowrap px-4 py-3 text-sm text-gray-700">
+        {vehicle.currentSpeed} mph
+      </td>
+      <td className="whitespace-nowrap px-4 py-3 text-sm text-gray-700">{vehicle.destination}</td>
+      <td className="whitespace-nowrap px-4 py-3 text-sm text-gray-500">{vehicle.eta ?? "-"}</td>
+      <td className="whitespace-nowrap px-4 py-3 text-sm text-gray-500">{vehicle.lastUpdated}</td>
+      <td className="whitespace-nowrap px-4 py-3 text-sm text-gray-500">
+        {vehicle.currentLocation.lat.toFixed(4)}, {vehicle.currentLocation.lng.toFixed(4)}
+      </td>
+    </tr>
+  );
+}
