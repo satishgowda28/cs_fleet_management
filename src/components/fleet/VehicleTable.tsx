@@ -1,20 +1,22 @@
 import { LiveIndicator } from "./LiveIndicator";
 import { VehicleTableRow } from "./VehicleTableRow";
 import type { Vehicle } from "../../types/vehicle";
+import type { WebSocketStatus } from "../../hooks/service/useWebSocket";
 
 const COLUMNS = ["Vehicle", "Driver", "Status", "Speed", "Destination", "ETA", "Last Update", "Location"];
 
 interface VehicleTableProps {
   vehicles: Vehicle[];
+  liveStatus: WebSocketStatus;
   onRowClick?: (vehicle: Vehicle) => void;
 }
 
-export function VehicleTable({ vehicles, onRowClick }: VehicleTableProps) {
+export function VehicleTable({ vehicles, liveStatus, onRowClick }: VehicleTableProps) {
   return (
     <div className="rounded-lg border border-gray-200 bg-white">
       <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3">
         <h2 className="text-sm font-semibold text-gray-900">Vehicles ({vehicles.length})</h2>
-        <LiveIndicator variant="inline" />
+        <LiveIndicator variant="inline" status={liveStatus} />
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-left">

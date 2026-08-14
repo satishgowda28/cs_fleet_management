@@ -8,6 +8,7 @@ import { VehicleDetailModal } from "./components/fleet/VehicleDetailModal";
 import { STATUS_DOT_COLOR } from "./lib/statusColors";
 import { useVehicles } from "./hooks/service/useVehicles";
 import { useStatistics } from "./hooks/service/useStatistics";
+import { useWebSocket } from "./hooks/service/useWebSocket";
 import { useLayout } from "./context/LayoutContext";
 import { useFleet } from "./context/FleetContext";
 import type { VehicleStatus } from "./types/vehicle";
@@ -15,6 +16,7 @@ import type { VehicleStatus } from "./types/vehicle";
 function App() {
   const { sidebarOpen, openSidebar, closeSidebar } = useLayout();
   const { filterValue, setFilter, selectedVehicleId, selectVehicle, clearSelectedVehicle } = useFleet();
+  const { status: liveStatus } = useWebSocket();
 
   const vehiclesQuery = useVehicles({
     status: filterValue === "all" ? undefined : (filterValue as VehicleStatus),
@@ -30,7 +32,7 @@ function App() {
       <div className="flex flex-1 min-h-0">
         <Sidebar open={sidebarOpen} onClose={closeSidebar}>
           <div className="space-y-4">
-            <LiveIndicator variant="pill" />
+            <LiveIndicator variant="pill" status={liveStatus} />
             <div>
               <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">
                 Filter by Status
@@ -97,6 +99,7 @@ function App() {
           {vehiclesQuery.data && (
             <VehicleTable
               vehicles={vehiclesQuery.data}
+              liveStatus={liveStatus}
               onRowClick={(vehicle) => selectVehicle(vehicle.id)}
             />
           )}
