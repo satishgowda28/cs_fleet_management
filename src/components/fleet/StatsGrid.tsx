@@ -4,16 +4,16 @@ import { Card } from "../ui/Card";
 interface StatsGridProps {
   total: number;
   avgSpeed: string;
-  moving: number;
+  enRoute: number;
   lastUpdate: string;
   footerText?: string;
 }
 
-export function StatsGrid({ total, avgSpeed, moving, lastUpdate, footerText }: StatsGridProps) {
+export function StatsGrid({ total, avgSpeed, enRoute, lastUpdate, footerText }: StatsGridProps) {
   const stats = [
     { label: "Total Fleet", value: total },
     { label: "Avg Speed", value: avgSpeed },
-    { label: "Moving", value: moving },
+    { label: "En Route", value: enRoute },
     { label: "Last Update", value: lastUpdate },
   ];
 

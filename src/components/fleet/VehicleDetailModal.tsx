@@ -3,6 +3,8 @@ import { Modal } from "../ui/Modal";
 import { Badge } from "../ui/Badge";
 import { ProgressBar } from "../ui/ProgressBar";
 import { DetailField } from "./DetailField";
+import { STATUS_LABEL } from "../../lib/statusColors";
+import { formatDateTime } from "../../lib/formatDateTime";
 import type { Vehicle } from "../../types/vehicle";
 
 interface VehicleDetailModalProps {
@@ -20,13 +22,16 @@ export function VehicleDetailModal({ vehicle, onClose }: VehicleDetailModalProps
             <div>
               <h2 className="text-base font-bold text-gray-900">{vehicle.vehicleNumber}</h2>
               <p className="text-xs text-gray-500">
-                {vehicle.driverName} • {vehicle.status}
+                {vehicle.driverName} • {STATUS_LABEL[vehicle.status]}
               </p>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <DetailField label="Status" value={<Badge status={vehicle.status}>{vehicle.status}</Badge>} />
+            <DetailField
+              label="Status"
+              value={<Badge status={vehicle.status}>{STATUS_LABEL[vehicle.status]}</Badge>}
+            />
             <DetailField
               icon={<Gauge size={14} />}
               label="Current Speed"
@@ -63,7 +68,7 @@ export function VehicleDetailModal({ vehicle, onClose }: VehicleDetailModalProps
             <DetailField
               icon={<Clock size={14} />}
               label="Last Updated"
-              value={vehicle.lastUpdated}
+              value={formatDateTime(vehicle.lastUpdated)}
               className="col-span-2"
             />
           </div>
