@@ -1,10 +1,10 @@
+import { lazy, Suspense } from "react";
 import { Header } from "./components/fleet/Header";
 import { Sidebar } from "./components/fleet/Sidebar";
 import { LiveIndicator } from "./components/fleet/LiveIndicator";
 import { StatusFilterPanel } from "./components/fleet/StatusFilterPanel";
 import { StatsGrid } from "./components/fleet/StatsGrid";
 import { VehicleTable } from "./components/fleet/VehicleTable";
-import { VehicleDetailModal } from "./components/fleet/VehicleDetailModal";
 import { STATUS_DOT_COLOR } from "./lib/statusColors";
 import { useVehicles } from "./hooks/service/useVehicles";
 import { useStatistics } from "./hooks/service/useStatistics";
@@ -12,6 +12,10 @@ import { useWebSocket } from "./hooks/service/useWebSocket";
 import { useLayout } from "./context/LayoutContext";
 import { useFleet } from "./context/FleetContext";
 import type { VehicleStatus } from "./types/vehicle";
+
+const VehicleDetailModal = lazy(() =>
+  import("./components/fleet/VehicleDetailModal").then((m) => ({ default: m.VehicleDetailModal }))
+);
 
 function App() {
   const { sidebarOpen, openSidebar, closeSidebar } = useLayout();
@@ -106,7 +110,11 @@ function App() {
         </main>
       </div>
 
-      <VehicleDetailModal vehicle={selectedVehicle} onClose={clearSelectedVehicle} />
+      {selectedVehicle && (
+        <Suspense fallback={null}>
+          <VehicleDetailModal vehicle={selectedVehicle} onClose={clearSelectedVehicle} />
+        </Suspense>
+      )}
     </div>
   );
 }
