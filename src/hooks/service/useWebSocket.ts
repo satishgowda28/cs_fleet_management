@@ -8,8 +8,9 @@ import type { Vehicle, VehicleStatus } from "../../types/vehicle";
 const WS_URL = "wss://case-study-26cf.onrender.com";
 const BASE_RECONNECT_DELAY_MS = 1000;
 const MAX_RECONNECT_DELAY_MS = 30000;
+const MAX_RECONNECT_ATTEMPTS = 5;
 
-export type WebSocketStatus = "connecting" | "open" | "closed" | "error";
+export type WebSocketStatus = "connecting" | "open" | "closed" | "error" | "disconnected";
 
 export function useWebSocket() {
   const queryClient = useQueryClient();
@@ -32,8 +33,12 @@ export function useWebSocket() {
       ws.onerror = () => setStatus("error");
 
       ws.onclose = () => {
-        setStatus("closed");
         if (stopped) return;
+        if (attempt >= MAX_RECONNECT_ATTEMPTS) {
+          setStatus("disconnected");
+          return;
+        }
+        setStatus("closed");
         const delay = Math.min(BASE_RECONNECT_DELAY_MS * 2 ** attempt, MAX_RECONNECT_DELAY_MS);
         attempt++;
         reconnectTimeout = setTimeout(connect, delay);

@@ -12,6 +12,7 @@ const STATUS_TEXT: Record<WebSocketStatus, { pill: string; inline: string }> = {
   connecting: { pill: "Connecting…", inline: "Connecting" },
   closed: { pill: "Connection Lost", inline: "Offline" },
   error: { pill: "Connection Error", inline: "Offline" },
+  disconnected: { pill: "Live Updates Unavailable", inline: "Offline" },
 };
 
 const STATUS_COLOR: Record<WebSocketStatus, string> = {
@@ -19,6 +20,7 @@ const STATUS_COLOR: Record<WebSocketStatus, string> = {
   connecting: "text-yellow-600",
   closed: "text-gray-500",
   error: "text-red-600",
+  disconnected: "text-red-600",
 };
 
 const DOT_COLOR: Record<WebSocketStatus, string> = {
@@ -26,6 +28,7 @@ const DOT_COLOR: Record<WebSocketStatus, string> = {
   connecting: "bg-yellow-500",
   closed: "bg-gray-400",
   error: "bg-red-600",
+  disconnected: "bg-red-600",
 };
 
 function StatusDot({ status }: { status: WebSocketStatus }) {

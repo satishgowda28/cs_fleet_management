@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Truck } from "lucide-react";
 import { Header } from "./components/fleet/Header";
+import { ReconnectBanner } from "./components/fleet/ReconnectBanner";
 import { Sidebar } from "./components/fleet/Sidebar";
 import { LiveIndicator } from "./components/fleet/LiveIndicator";
 import { StatusFilterPanel } from "./components/fleet/StatusFilterPanel";
@@ -39,6 +40,7 @@ function App() {
           <p className="text-xs text-gray-500">Real-time vehicle monitoring • LogiNext Case Study</p>
         </div>
       </Header>
+      {liveStatus === "disconnected" && <ReconnectBanner />}
       <div className="flex flex-1 min-h-0">
         <Sidebar open={sidebarOpen} onClose={closeSidebar}>
           <div className="space-y-4">
