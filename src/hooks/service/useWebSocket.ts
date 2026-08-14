@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { normalizeVehicle } from "../../lib/normalizeVehicle";
+import { normalizeVehicle } from "../../api/normalize/vehicle";
 import { computeStatistics } from "../../lib/computeStatistics";
 import type { ApiWebSocketMessage } from "../../types/api/websocket";
 import type { Vehicle, VehicleStatus } from "../../types/vehicle";

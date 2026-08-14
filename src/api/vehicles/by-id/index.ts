@@ -1,5 +1,5 @@
 import { apiRequest } from "../../../lib/apiClient";
-import { normalizeVehicle } from "../../../lib/normalizeVehicle";
+import { normalizeVehicle } from "../../normalize/vehicle";
 import type { ApiVehicleResponse } from "../../../types/api/vehicle";
 import type { Vehicle } from "../../../types/vehicle";
 

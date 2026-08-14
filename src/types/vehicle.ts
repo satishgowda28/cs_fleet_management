@@ -8,7 +8,7 @@ export const VEHICLE_STATUS = {
 export type VehicleStatus = (typeof VEHICLE_STATUS)[keyof typeof VEHICLE_STATUS];
 
 // Internal domain shape. This is deliberately decoupled from the backend's wire
-// format (see types/api/vehicle.ts + lib/normalizeVehicle.ts) — if the API renames
+// format (see types/api/vehicle.ts + api/normalize/vehicle.ts) — if the API renames
 // a field or a status value, only the normalizer changes, not every component that
 // reads a Vehicle. `default` is a fallback for any status the API sends that we
 // don't recognize (normalizeVehicle maps unknown values to it instead of throwing).

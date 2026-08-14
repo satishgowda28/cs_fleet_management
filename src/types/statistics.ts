@@ -1,4 +1,4 @@
-// Internal domain shape — see types/api/statistics.ts + lib/normalizeStatistics.ts
+// Internal domain shape — see types/api/statistics.ts + api/normalize/statistics.ts
 // for the wire format this is translated from.
 export interface Statistics {
   total: number;

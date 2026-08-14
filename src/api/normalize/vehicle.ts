@@ -1,6 +1,6 @@
-import type { ApiVehicle } from "../types/api/vehicle";
-import type { Vehicle, VehicleStatus } from "../types/vehicle";
-import { VEHICLE_STATUS } from "../types/vehicle";
+import type { ApiVehicle } from "../../types/api/vehicle";
+import type { Vehicle, VehicleStatus } from "../../types/vehicle";
+import { VEHICLE_STATUS } from "../../types/vehicle";
 
 const STATUS_FROM_API: Record<string, VehicleStatus> = {
   idle: VEHICLE_STATUS.idle,

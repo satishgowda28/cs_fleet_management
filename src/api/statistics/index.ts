@@ -1,5 +1,5 @@
 import { apiRequest } from "../../lib/apiClient";
-import { normalizeStatistics } from "../../lib/normalizeStatistics";
+import { normalizeStatistics } from "../normalize/statistics";
 import type { ApiStatisticsResponse } from "../../types/api/statistics";
 import type { Statistics } from "../../types/statistics";
 

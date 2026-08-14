@@ -1,5 +1,5 @@
 import { apiRequest } from "../../lib/apiClient";
-import { normalizeVehicle, STATUS_TO_API } from "../../lib/normalizeVehicle";
+import { normalizeVehicle, STATUS_TO_API } from "../normalize/vehicle";
 import type { ApiVehicleListResponse } from "../../types/api/vehicle";
 import type { Vehicle, VehicleStatus } from "../../types/vehicle";
 

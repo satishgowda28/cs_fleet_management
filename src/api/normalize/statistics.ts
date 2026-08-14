@@ -1,5 +1,5 @@
-import type { ApiStatistics } from "../types/api/statistics";
-import type { Statistics } from "../types/statistics";
+import type { ApiStatistics } from "../../types/api/statistics";
+import type { Statistics } from "../../types/statistics";
 
 export function normalizeStatistics(raw: ApiStatistics): Statistics {
   return {
