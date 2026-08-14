@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Header } from "./components/fleet/Header";
 import { Sidebar } from "./components/fleet/Sidebar";
 import { LiveIndicator } from "./components/fleet/LiveIndicator";
@@ -9,12 +8,13 @@ import { VehicleDetailModal } from "./components/fleet/VehicleDetailModal";
 import { STATUS_DOT_COLOR } from "./lib/statusColors";
 import { useVehicles } from "./hooks/service/useVehicles";
 import { useStatistics } from "./hooks/service/useStatistics";
-import type { Vehicle, VehicleStatus } from "./types/vehicle";
+import { useLayout } from "./context/LayoutContext";
+import { useFleet } from "./context/FleetContext";
+import type { VehicleStatus } from "./types/vehicle";
 
 function App() {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [filterValue, setFilterValue] = useState("all");
-  const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null);
+  const { sidebarOpen, openSidebar, closeSidebar } = useLayout();
+  const { filterValue, setFilter, selectedVehicleId, selectVehicle, clearSelectedVehicle } = useFleet();
 
   const vehiclesQuery = useVehicles({
     status: filterValue === "all" ? undefined : (filterValue as VehicleStatus),
@@ -22,12 +22,13 @@ function App() {
   });
   const statisticsQuery = useStatistics();
   const stats = statisticsQuery.data;
+  const selectedVehicle = vehiclesQuery.data?.find((v) => v.id === selectedVehicleId) ?? null;
 
   return (
     <div className="flex h-screen flex-col bg-gray-50">
-      <Header onMenuClick={() => setSidebarOpen(true)} />
+      <Header onMenuClick={openSidebar} />
       <div className="flex flex-1 min-h-0">
-        <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)}>
+        <Sidebar open={sidebarOpen} onClose={closeSidebar}>
           <div className="space-y-4">
             <LiveIndicator variant="pill" />
             <div>
@@ -36,7 +37,7 @@ function App() {
               </h3>
               <StatusFilterPanel
                 value={filterValue}
-                onChange={setFilterValue}
+                onChange={setFilter}
                 options={[
                   {
                     value: "all",
@@ -94,12 +95,15 @@ function App() {
             <p className="text-sm text-red-600">Failed to load vehicles. Please try again.</p>
           )}
           {vehiclesQuery.data && (
-            <VehicleTable vehicles={vehiclesQuery.data} onRowClick={setSelectedVehicle} />
+            <VehicleTable
+              vehicles={vehiclesQuery.data}
+              onRowClick={(vehicle) => selectVehicle(vehicle.id)}
+            />
           )}
         </main>
       </div>
 
-      <VehicleDetailModal vehicle={selectedVehicle} onClose={() => setSelectedVehicle(null)} />
+      <VehicleDetailModal vehicle={selectedVehicle} onClose={clearSelectedVehicle} />
     </div>
   );
 }
