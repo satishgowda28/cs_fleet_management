@@ -6,15 +6,18 @@ import App from './App.tsx'
 import { queryClient } from './lib/queryClient.ts'
 import { LayoutProvider } from './context/LayoutContext.tsx'
 import { FleetProvider } from './context/FleetContext.tsx'
+import { ErrorBoundary } from './components/ErrorBoundary.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <LayoutProvider>
-        <FleetProvider>
-          <App />
-        </FleetProvider>
-      </LayoutProvider>
-    </QueryClientProvider>
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <LayoutProvider>
+          <FleetProvider>
+            <App />
+          </FleetProvider>
+        </LayoutProvider>
+      </QueryClientProvider>
+    </ErrorBoundary>
   </StrictMode>,
 )
